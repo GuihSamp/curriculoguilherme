@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Currículo</title>
+    <!-- <link rel="icon" href="#"> -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <style>
+        :root {
+            --bg: #0f1724;
+            --card: #0b1220;
+            --muted: #98a4b3;
+            --accent: #7c5cff;
+            --glass: rgba(255, 255, 255, 0.04);
+            --glass-2: rgba(255, 255, 255, 0.03);
+            --success: #22c55e;
+            --danger: #ef4444;
+            color-scheme: dark;
+            font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        }
+        [data-theme="light"]{
+            --bg: #f4f7fb;
+            --card: #ffffff;
+            --muted: #51606a;
+            --accent: #6756ff;
+            --glass: #0a0a0c05;
+            --glass-2: #0a0a0c08;
+            --success: #16a34a;
+            --danger: #dc2626;
+            color-scheme: light;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            background: linear-gradient(180deg, var(--bg), #071025 80%);
+            font-size: 16px;
+            color: #e6eef8
+        }
+
+        .wrap {
+            max-width: 1100px;
+            margin: 28px auto;
+            padding: 28px;
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 24px
+        }
+
+        .card {
+            background: linear-gradient(180deg, var(--card), #ffffff00);
+            border-radius: 18px;
+            padding: 20px;
+            box-shadow: 0 8px 30px #02061799;
+            backdrop-filter: blur(6px)
+        }
+
+        header.top {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            margin-bottom: 14px
+        }
+
+        .avatar {
+            width: 84px;
+            height: 84px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--accent), #34c1ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 28px;
+            color: #fff;
+            flex-shrink: 0;
+            box-shadow: 0 6px 18px #02061799
+        }
+
+        .name {
+            font-size: 20px;
+            font-weight: 700;
+            margin: 0
+        }
+
+        .subtitle {
+            font-size: 13px;
+            color: var(--muted);
+            margin-top: 6px
+        }
+
+        .contact {
+            margin-top: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-size: 14px
+        }
+
+        .small-link {
+            display: inline-flex;
+            gap: 8px;
+            align-items: center;
+            color: var(--muted);
+            text-decoration: none
+        }
+
+        .links {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 8px
+        }
+
+        .chip {
+            padding: 8px 12px;
+            border-radius: 999px;
+            background: var(--glass);
+            color: var(--muted);
+            font-weight: 600;
+            font-size: 13px
+        }
+        .left .section{
+            margin-bottom: 18px
+        }
+        .skills-list{
+            display: grid;
+            gap: 10px
+        }
+        .skill {
+            display: flex;
+            flex-direction: column;
+            gap: 6px
+        }
+        .skill .meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: var(--muted)
+        }
+
+        .bar {
+            height: 10px;
+            background: var(--glass);
+            border-radius: 999px;
+            overflow: hidden
+        }
+
+        .bar>i {
+            display: block;
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), #34c1ff);
+            border-radius: 999px;
+            transform-origin: left;
+            transition: width .9s cubic-bezier(.2, .9, .3, 1)
+        }
+
+        .lang-list{
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap
+        }
+
+        .lang {
+            padding: 6px 10px;
+            border-radius: 10px;
+            background: var(--glass-2);
+            font-size: 13px
+        }
+        .actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            justify-content: flex-end
+        }
+
+        .btn {
+            background: var(--accent);
+            border: none;
+            color: #fff;
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 24px #6446fa1f
+        }
+
+        .btn.ghost {
+            background: transparent;
+            border: 1px solid #ffffff0f;
+            color: var(--muted);
+            font-weight: 600
+        }
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            gap: 12px
+        }
+        .summary {
+            padding: 16px;
+            border-radius: 12px;
+            background: linear-gradient(180deg, #ffffff05, transparent);
+            color: var(--muted);#ffffff05
+            line-height: 1.5
+        }
+
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px
+        }
+        .section-title h3{
+            margin: 0;
+            font-size: 16px
+        }
+
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 12px
+        }
+
+        .event {
+            padding: 12px;
+            border-radius: 12px;
+            background: var(--glass);
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 8px;
+            align-items: center
+        }
+
+        .event .meta {
+            color: var(--muted);
+            font-size: 13px
+        }
+
+        .course-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px
+        }
+
+        .course {
+            padding: 10px;
+            border-radius: 10px;
+            background: linear-gradient(180deg, #ffffff05, transparent);
+            font-size: 13px;
+            color: var(--muted)
+        }
+
+        footer {
+            margin-top: 18px;
+            color: var(--muted);
+            font-size: 13px;
+            text-align: center
+        }
+        .filter-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+            flex-wrap: wrap
+        }
+
+        .filter {
+            padding: 8px 10px;
+            border-radius: 10px;
+            background: transparent;
+            border: 1px solid #ffffff0a;
+            cursor: pointer;
+            color: var(--muted)
+        }
+
+        .filter.active {
+            background: var(--accent);
+            color: white;
+            box-shadow: 0 10px 30px #6446fa1f
+        }
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: #02061799;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 80
+        }
+        .modal{
+            background: var(--card);
+            border-radius: 14px;
+            padding: 18px;
+            max-width: 880px;
+            width: 94%;
+            max-height: 80vh;
+            overflow: auto
+        }
+
+        .modal h2 {
+            margin-top: 0
+        }
+
+        .close {
+            background: transparent;
+            border: 0;
+            color: var(--muted);
+            cursor: pointer;
+            font-weight: 700
+        }
+        @media (max-width:980px) {
+            .wrap {
+                grid-template-columns: 1fr;
+                padding: 18px
+            }
+            .actions {
+                justify-content: flex-start
+            }
+            .topbar {
+                flex-direction: column;
+                align-items: stretch
+            }
+        }
+        .glow {
+            position: relative
+        }
+
+        .glow:before{
+            content: "";
+            position: absolute;
+            inset: -2px;
+            background: linear-gradient(120deg, #7c5cff14, #34c1ff0f);
+            filter: blur(18px);
+            z-index: -1;
+            border-radius: 16px
+        }
+        .avatar img{
+            object-position: center 60%;
+        }
+        .avatar{
+            width: 84px;
+            height: 84px;
+            border-radius: 16px;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--accent), #34c1ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 6px 18px #02061799;
+        }
+        .avatar img{
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 16px;
+            object-position: center 60%;
+        }
+    </style>
+</head>
+
+<body>
+    <div style="max-width:1200px;margin:14px auto;text-align:center;">
+        <small style="color:var(--muted)">Seja bem-vindo ao meu currículo virtual!</small>
+    </div>
+
+    <main class="wrap" id="app" data-theme="dark">
+        <!-- ESQUERDA -->
+        <aside class="card left">
+            <header class="top">
+                <div class="avatar">
+                    <a href="imgPerfil.png" target="_blank">
+                        <img src="imgPerfil.png" alt="IMAGEM AUTORAL DE MIM PRÓPRIO">
+                    </a>
+                </div>
+
+                <div>
+                    <div class="name">Guilherme H. Sampaio</div>
+                    <div class="subtitle">Técnico em Informática</div>
+                    <div class="links" style="margin-top:6px">
+                        <a class="chip"
+                            href="https://api.whatsapp.com/send/?phone=5519989446777&text=Ol%C3%A1%21+Vim+atrav%C3%A9s+do+seu+curr%C3%ADculo.+Vamos+conversar..."
+                            target="_blank" rel="noopener">WhatsApp</a>
+                        <a class="chip"
+                            href="https://www.canva.com/design/DAGFaC_qK3s/6xnm0rjhMLq3entWt4yb-w/edit?utm_content=DAGFaC_qK3s&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton"
+                            target="_blank" rel="noopener">WebCurrículo</a>
+                        <a class="chip" href="https://www.linkedin.com/in/guilherme-henrique-21052007gh" target="_blank"
+                            rel="noopener">LinkedIn</a>
+                    </div>
+                </div>
+            </header>
+
+            <div class="section">
+                <div class="section-title">
+                    <h3>Contato</h3>
+                </div>
+                <div class="contact">
+                    <div><strong>Endereço:</strong> Hortolândia, SP</div>
+                    <div><strong>Telefone:</strong> (19) 98944-6777</div>
+                    <div><strong>Email:</strong> guilhermerick.sampaio@gmail.com</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">
+                    <h3>Habilidades Técnicas</h3>
+                </div>
+                <div class="skills-list" id="skills">
+                    <!-- estão no js -->
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">
+                    <h3>Habilidades Interpessoais</h3>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:8px">
+                    <div class="chip">Pontualidade</div>
+                    <div class="chip">Determinação</div>
+                    <div class="chip">Trabalho em Equipe</div>
+                    <div class="chip">Criatividade</div>
+                    <div class="chip">Liderança</div>
+                    <div class="chip">Adaptabilidade</div>
+                    <div class="chip">Objetividade</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">
+                    <h3>Idiomas</h3>
+                </div>
+                <div class="lang-list">
+                    <div class="lang">Português (Nativo)</div>
+                    <div class="lang">Inglês (Básico-Intermediário)</div>
+                    <div class="lang">Italiano (Básico-Intermediário)</div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- DIREITA -->
+        <section class="card right">
+            <div class="topbar">
+                <div>
+                    <div style="font-weight:700;font-size:18px">Resumo</div>
+                    <div class="summary" style="margin-top:8px">
+                        Técnico em Informática com formação técnica e cursos complementares em programação, design,
+                        fundamentos de TI e outros. Experiência como Assistente de Logística (Amazon, contrato
+                        informal). Entusiasmado com desenvolvimento e aprendizado contínuo.
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button class="btn" id="themeToggle" title="Alternar tema">Modo <i
+                            class="bi bi-brightness-high-fill"></i></button>
+                    <button class="btn ghost" id="openCourses">Ver Cursos</button>
+                    <button class="btn ghost" id="printBtn">Imprimir / Exportar</button>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">
+                    <h3>Experiência</h3>
+                    <div style="color:var(--muted);font-size:13px">Linha do tempo</div>
+                </div>
+
+                <div class="timeline" id="timeline">
+                    <div class="event">
+                        <div>
+                            <div style="font-weight:700">Assistente de Logística — Amazon (Informal)</div>
+                            <div class="meta">Jan 2022 — Jun 2022</div>
+                            <div style="margin-top:8px;color:var(--muted);font-size:14px">
+                                Responsabilidades: separação de pedidos, conferência, apoio operacional e interação com
+                                o público. Aprendizado em ritmo de alta produtividade e trabalho em equipe.
+                            </div>
+                        </div>
+                        <div style="text-align:right;color:var(--muted);font-size:13px">Rio de Janeiro, RJ</div>
+                    </div>
+
+                    <!-- Educação -->
+                    <div class="event">
+                        <div>
+                            <div style="font-weight:700">Ensino Médio Técnico — Unasp Campus Hortolândia</div>
+                            <div class="meta">2023 — 2024 (Técnico em Informática)</div>
+                        </div>
+                        <div class="meta">Curso Integrado</div>
+                    </div>
+                </div>
+            </div>
+            <br>
+            <div class="section">
+                <div class="section-title">
+                    <h3>Cursos & Certificados</h3>
+                    <div style="color:var(--muted);font-size:13px">Clique para abrir a lista completa</div>
+                </div>
+
+                <div style="display:flex;align-items:center;gap:10px">
+                    <button class="filter" id="btnShowAll">Mostrar Todos</button>
+                    <button class="filter" data-filter="programacao">Programação</button>
+                    <button class="filter" data-filter="design">Design & TI</button>
+                    <button class="filter" data-filter="financas">Outros</button>
+                </div>
+
+                <div style="margin-top:12px" id="coursesPreview">
+                    <div class="course-list">
+                        <!-- tão no js -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">
+                    <h3>Projetos / Interesses</h3>
+                    <div style="color:var(--muted);font-size:13px">O que eu já fiz</div>
+                </div>
+
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+                    <div class="card glow"
+                        style="padding:12px;background:linear-gradient(180deg, #ffffff05, transparent)">
+                        <div style="font-weight:700">Programação de Jogos 2D</div>
+                        <div style="color:var(--muted);margin-top:8px">Criação de mecânicas e lógica para jogos simples
+                            com C# e engines 2D.</div>
+                    </div>
+                    <div class="card" style="padding:12px">
+                        <div style="font-weight:700">Robótica & Automação</div>
+                        <div style="color:var(--muted);margin-top:8px">Projetos educacionais, aplicação de lógica e
+                            sensores.</div>
+                    </div>
+                    <div class="card" style="padding:12px">
+                        <div style="font-weight:700">Web & Mobile</div>
+                        <div style="color:var(--muted);margin-top:8px">HTML, CSS, JS, Flutter, Dart, PHP e MySQL para
+                            aplicações simples.</div>
+                    </div>
+                    <div class="card" style="padding:12px">
+                        <div style="font-weight:700">Design</div>
+                        <div style="color:var(--muted);margin-top:8px">Confecção de cartão de visita, convites, gerenciamento de marketing e produção de conteúdo digital, apresentações, reajuste e organização de documentos e planilhas e etc.</div>
+                    </div>
+                    <div class="card" style="padding:12px">
+                        <div style="font-weight:700">Administrativo</div>
+                        <div style="color:var(--muted);margin-top:8px">Elaboração de documentos, planilhas, automatização de processos, organização e gerenciamento do todo.</div>
+                    </div>
+                    <div class="card" style="padding:12px">
+                        <div style="font-weight:700">Gestão de Equipe</div>
+                        <div style="color:var(--muted);margin-top:8px">Comunicação, controle do ambiente, administração do tempo e organização do grupo.</div>
+                    </div>
+                </div>
+            </div>
+
+            <footer>
+                <div style="display:flex;gap:10px;justify-content:center;align-items:center">
+                    <small class="muted">Este currículo foi feito por mim. Desde a digitação, organização, design ou programação.</small>
+                </div>
+            </footer>
+        </section>
+    </main>
+
+    <!-- modal de cursos -->
+    <div class="modal-backdrop" id="modal">
+        <div class="modal card">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+                <h2>Cursos e Certificados</h2>
+                <button class="close" id="closeModal">Fechar ✕</button>
+            </div>
+
+            <p style="color:var(--muted)">Lista completa de cursos úteis profissionalmente. Use a busca para filtrar:</p>
+            <input id="courseSearch" placeholder="Buscar curso..."
+                style="width:100%;padding:10px;border-radius:8px;border:1px solid #ffffff0a;margin-bottom:12px" />
+
+            <div id="courseGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px">
+                <!-- tá no js -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const data = {
+            name: "Guilherme Sampaio",
+            title: "Técnico em Informática",
+            contact: {
+                phone: "+55 19 98944-6777",
+                email: "guilhermerick.sampaio@gmail.com",
+                address: "Hortolândia, SP"
+            },
+            links: {
+                whatsapp: "https://api.whatsapp.com/send/?phone=5519989446777&text=Ol%C3%A1%21+Vim+atrav%C3%A9s+do+seu+curr%C3%ADculo.+Vamos+conversar...",
+                canva: "https://www.canva.com/design/DAGFaC_qK3s/6xnm0rjhMLq3entWt4yb-w/edit?utm_content=DAGFaC_qK3s&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton",
+                linkedin: "https://www.linkedin.com/in/guilherme-henrique-21052007gh"
+            },
+            skills: [
+                { name: "HTML", level: 98 },
+                { name: "Design", level: 86 },
+                { name: "CSS", level: 81 },
+                { name: "JavaScript", level: 78 },
+                { name: "MySQL", level: 76 },
+                { name: "Python", level: 74 },
+                { name: "PHP", level: 74 },
+                { name: "Inteligência Artificial", level: 69 },
+                { name: "C# (Intermediário)", level: 63 },
+                { name: "Programação de Jogos 2D", level: 63 },
+                { name: "Robótica", level: 63 },
+                { name: "Dart & Flutter", level: 61 },
+                { name: "Design Thinking", level: 61 },
+            ],
+            experience: [
+                { role: "Assistente de Logística — Amazon (Informal)", period: "Jan 2022 — Jun 2022", location: "Rio de Janeiro, RJ", details: "Separação de pedidos, conferência, apoio operacional..." }
+            ],
+            education: [
+                { title: "Técnico em Informática (Integrado) — Unasp Campus Hortolândia", period: "2023 — 2024" },
+            ],
+            courses: [
+                { title: "Técnico em Informática Integrado ao Ensino Médio - Unasp HT", tag: "Programacao", hours: null },
+                { title: "Linguagem de Programação - Python Básico - Fundação Bradesco", tag: "Programacao", hours: "18h" },
+                { title: "Fundamentos do Design Gráfico - Fundação Bradesco", tag: "Design", hours: "6h" },
+                { title: "Educação Financeira - Fundação Bradesco", tag: "Financas", hours: "4h" },
+                { title: "Fundamentos de TI: Hardware e Software - Fundação Bradesco", tag: "Programacao", hours: "7h" },
+                { title: "Introdução POO - Fundação Bradesco", tag: "Programacao", hours: "5h" },
+                { title: "LGPD - Fundação Bradesco", tag: "Outros", hours: "2h" },
+                { title: "Lógica de Programação - Senai", tag: "Programacao", hours: "14h" },
+                { title: "Modelagem de Dados - Fundação Bradesco", tag: "Programacao", hours: "8h" },
+                { title: "Fotografias com Dispositivos Móveis - Fundação Bradesco", tag: "Design", hours: "8h" },
+                { title: "História Geral - Aprenda Mais MEC", tag: "Outros", hours: "40h" },
+                { title: "Criando um site simples usando HTML, CSS e JS - Fundação Bradesco", tag: "Programacao", hours: "2h" },
+                { title: "Gestão do Tempo - Senai", tag: "Outros", hours: "8h" },
+                { title: "História do Brasil - Aprenda Mais MEC", tag: "Outros", hours: "40h" },
+                { title: "Fluência - Fundamentos da Inteligência Artificial - Senai", tag: "Outros", hours: "8h" },
+                { title: "Elementos da Comunicação Assertiva - Senai", tag: "Outros", hours: "8h" },
+                { title: "Planejamento de Marketing e Vendas - Senai", tag: "Design", hours: "12h" },
+                { title: "Fundamentos do Marketing Digital - Senai", tag: "Design", hours: "12h" },
+                { title: "Psicologia da Aprendizagem - Aprenda Mais MEC [Em andamento]", tag: "Programacao", hours: "40h" },
+            ]
+        };
+
+        /* ===== Habilidadesss ===== */
+        const skillsContainer = document.getElementById('skills');
+        data.skills.forEach(s => {
+            const el = document.createElement('div');
+            el.className = 'skill';
+            el.innerHTML = `
+    <div class="meta"><strong>${s.name}</strong><span>${s.level}%</span></div>
+    <div class="bar"><i style="width:0%" data-value="${s.level}"></i></div>
+  `;
+            skillsContainer.appendChild(el);
+        });
+
+        /* animando a barra de abilidade quando visivel */
+        function animateSkills() {
+            document.querySelectorAll('.bar > i').forEach(el => {
+                const val = el.getAttribute('data-value') + '%';
+                el.style.width = val;
+            });
+        }
+        setTimeout(animateSkills, 220); // animacao de entrada
+
+        const courseGrid = document.getElementById('courseGrid');
+        const coursesPreview = document.querySelector('#coursesPreview .course-list');
+
+        function renderCourses(filter = null) {
+            // preview (dos 4 1º)
+            coursesPreview.innerHTML = '';
+            const preview = data.courses.slice(0, 4);
+            preview.forEach(c => {
+                const box = document.createElement('div');
+                box.className = 'course';
+                box.innerHTML = `<strong>${c.title}</strong><div style="margin-top:8px;color:var(--muted)">${c.hours ? c.hours : ''} • ${c.tag}</div>`;
+                coursesPreview.appendChild(box);
+            });
+            courseGrid.innerHTML = '';
+            data.courses
+                .filter(c => !filter || filter === 'all' || c.tag === filter)
+                .forEach(c => {
+                    const node = document.createElement('div');
+                    node.className = 'course';
+                    node.innerHTML = `<strong>${c.title}</strong><div style="margin-top:8px;color:var(--muted)">${c.hours ? c.hours : ''} • ${c.tag}</div>`;
+                    courseGrid.appendChild(node);
+                });
+        }
+        renderCourses();
+
+        const modal = document.getElementById('modal');
+        document.getElementById('openCourses').addEventListener('click', () => {
+            modal.style.display = 'flex';
+        });
+        document.getElementById('closeModal').addEventListener('click', () => modal.style.display = 'none');
+        modal.addEventListener('click', (e) => { if (e.target === modal) modal.style.display = 'none' });
+
+        document.getElementById('courseSearch').addEventListener('input', (e) => {
+            const q = e.target.value.toLowerCase().trim();
+            courseGrid.innerHTML = '';
+            data.courses
+                .filter(c => c.title.toLowerCase().includes(q) || (c.tag && c.tag.includes(q)))
+                .forEach(c => {
+                    const node = document.createElement('div');
+                    node.className = 'course';
+                    node.innerHTML = `<strong>${c.title}</strong><div style="margin-top:8px;color:var(--muted)">${c.hours ? c.hours : ''} • ${c.tag}</div>`;
+                    courseGrid.appendChild(node);
+                });
+        });
+
+        document.querySelectorAll('.filter').forEach(btn => {
+            btn.addEventListener('click', (ev) => {
+                document.querySelectorAll('.filter').forEach(x => x.classList.remove('active'));
+                ev.currentTarget.classList.add('active');
+                const filter = ev.currentTarget.dataset.filter || 'all';
+                renderCourses(filter === 'all' ? null : filter);
+            });
+        });
+
+        const app = document.getElementById('app');
+        const themeToggle = document.getElementById('themeToggle');
+        const stored = localStorage.getItem('themePref') || 'dark';
+        app.setAttribute('data-theme', stored);
+        themeToggle.addEventListener('click', () => {
+            const cur = app.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            app.setAttribute('data-theme', cur);
+            localStorage.setItem('themePref', cur);
+        });
+
+        document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key.toLowerCase() === 'c') modal.style.display = 'flex';
+        });
+
+        document.addEventListener('keyup', e => {
+            if (e.key === 'Tab') document.body.style.outline = 'none';
+        });
+
+        document.querySelectorAll('.event').forEach(ev => {
+            ev.style.cursor = 'pointer';
+            ev.addEventListener('click', () => {
+                const details = ev.querySelector('.meta')?.innerText || '';
+                alert(ev.querySelector('div > div')?.innerText + "\\n\\n" + details);
+            });
+        });
+    </script>
+</body>
+</html>
